@@ -3,110 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="description" content="Оксана Крагулец — Старший Вице-директор Faberlic. Предприниматель, наставник, держатель пунктов выдачи в Новороссийске.">
   <title>Оксана Крагулец — Визитка</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
   <style>
-    /* ─── Переменные ─── */
     :root {
-      --blue:       #1F3A5F;
-      --blue-mid:   #2a4d7a;
-      --milk:       #F7F5F2;
-      --gold:       #C7A96B;
-      --gold-bright:#F0C040;   /* яркое золото — для текста на тёмном фоне */
-      --gold-light: #e8d5a8;
-      --green:      #6B8F71;
-      --text:       #2B2B2B;
-      --white:      #FFFFFF;
-      --shadow-lg:  0 20px 60px rgba(31,58,95,.18);
-      --shadow-sm:  0 4px 16px rgba(31,58,95,.10);
-      --radius:     20px;
-      --radius-sm:  12px;
+      --blue:      #1F3A5F;
+      --blue-mid:  #2a4d7a;
+      --milk:      #F7F5F2;
+      --gold:      #C7A96B;
+      --gold-b:    #F0C040;
+      --gold-l:    #e8d5a8;
+      --green:     #6B8F71;
+      --text:      #2B2B2B;
+      --white:     #FFFFFF;
+      --r:         22px;
+      --r-sm:      13px;
+      --tr:        all .3s cubic-bezier(.4,0,.2,1);
     }
-
-    /* ─── Сброс ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
-    /* ─── Тело ─── */
     body {
-      background: #e4e0db;
+      background: #ddd9d3;
       background-image:
-        radial-gradient(ellipse at 20% 10%, rgba(31,58,95,.12) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 90%, rgba(199,169,107,.12) 0%, transparent 60%);
+        radial-gradient(ellipse at 15% 0%,   rgba(31,58,95,.15)   0%, transparent 55%),
+        radial-gradient(ellipse at 85% 100%, rgba(199,169,107,.15) 0%, transparent 55%);
       min-height: 100vh;
       font-family: 'Lato', sans-serif;
       color: var(--text);
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 64px;
     }
 
-    /* ─── Карточка ─── */
+    /* ── Progress bar ── */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-b));
+      width: 0%; z-index: 1000; transition: width .1s linear;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ── Card ── */
     .card {
-      width: 100%;
-      max-width: 460px;
+      width: 100%; max-width: 480px;
       background: var(--white);
-      border-radius: var(--radius);
+      border-radius: var(--r);
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      animation: fadeUp .6s ease both;
+      box-shadow: 0 20px 60px rgba(31,58,95,.18), 0 2px 8px rgba(0,0,0,.06);
+      animation: fadeUp .7s cubic-bezier(.4,0,.2,1) both;
     }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
+      from { opacity: 0; transform: translateY(32px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ══════════════════════════════════════
-       HERO
-    ══════════════════════════════════════ */
+    /* ══ HERO ══ */
     .hero {
-      background: linear-gradient(160deg, var(--blue) 0%, var(--blue-mid) 100%);
-      padding: 36px 24px 28px;
+      background: linear-gradient(165deg, #162d4a 0%, var(--blue) 55%, #1e3a5e 100%);
+      padding: 40px 24px 32px;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
-    .hero-decor {
-      position: absolute; border-radius: 50%; pointer-events: none;
+    .hero::before {
+      content: '';
+      position: absolute; width: 320px; height: 320px;
+      top: -130px; right: -90px;
+      background: radial-gradient(circle, rgba(199,169,107,.16), transparent 65%);
+      border-radius: 50%; pointer-events: none;
     }
-    .hero-decor-1 {
-      width: 220px; height: 220px;
-      top: -80px; right: -60px;
-      background: radial-gradient(circle, rgba(199,169,107,.18), transparent 70%);
+    .hero::after {
+      content: '';
+      position: absolute; width: 200px; height: 200px;
+      bottom: -80px; left: -50px;
+      background: radial-gradient(circle, rgba(107,143,113,.1), transparent 65%);
+      border-radius: 50%; pointer-events: none;
     }
-    .hero-decor-2 {
-      width: 160px; height: 160px;
-      bottom: -60px; left: -40px;
-      background: radial-gradient(circle, rgba(199,169,107,.12), transparent 70%);
+    .hero-lines {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-lines::before {
+      content: '';
+      position: absolute; width: 200%; height: 200%; top: -50%; left: -50%;
+      background: repeating-linear-gradient(
+        -45deg, transparent, transparent 32px,
+        rgba(255,255,255,.013) 32px, rgba(255,255,255,.013) 33px
+      );
     }
 
-    /* Фото */
+    /* Photo */
     .photo-wrap {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 18px;
+      position: relative; display: inline-block; margin-bottom: 20px;
     }
-    /* Светлое свечение за фото — отделяет тёмный фон снимка от тёмного hero */
-    .photo-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,.22) 0%, transparent 70%);
+    .photo-glow {
+      position: absolute; inset: -22px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,192,64,.2) 0%, transparent 70%);
       pointer-events: none;
     }
     .photo-ring {
-      width: 140px; height: 140px;
-      border-radius: 50%;
+      width: 152px; height: 152px; border-radius: 50%;
       padding: 4px;
-      /* белое кольцо — чёткий разрыв между снимком и синим фоном */
-      background: #ffffff;
-      box-shadow:
-        0 0 0 3px var(--gold-bright),
-        0 8px 32px rgba(0,0,0,.45);
+      background: linear-gradient(135deg, var(--gold-b) 0%, var(--gold) 50%, var(--gold-b) 100%);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.15), 0 12px 40px rgba(0,0,0,.5);
       display: inline-block;
     }
     .photo-ring img {
@@ -114,419 +117,494 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: 50% 15%;
-      border: none;
       display: block;
+      border: 3px solid var(--white);
     }
-    .photo-status {
-      position: absolute;
-      bottom: 4px; right: -4px;
-      background: linear-gradient(135deg, var(--gold), #d4a85a);
+    .photo-badge {
+      position: absolute; bottom: 2px; right: -10px;
+      background: linear-gradient(135deg, var(--gold-b), var(--gold));
       color: var(--blue);
-      font-size: 9px; font-weight: 900;
-      letter-spacing: .6px;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 20px;
+      font-size: 8px; font-weight: 900;
+      letter-spacing: .7px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 20px;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,.25);
-      border: 2px solid var(--blue);
+      box-shadow: 0 3px 10px rgba(0,0,0,.3);
+      border: 2px solid var(--white);
     }
 
-    /* Имя и должность */
     .hero-name {
       font-family: 'Playfair Display', serif;
-      font-size: 28px; font-weight: 700;
-      color: var(--white);
-      letter-spacing: .3px;
-      margin-bottom: 6px;
-      line-height: 1.2;
+      font-size: 30px; font-weight: 700;
+      color: var(--white); letter-spacing: .3px;
+      line-height: 1.2; margin-bottom: 10px;
     }
-    .hero-role {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(240,192,64,.18);
-      border: 1px solid rgba(240,192,64,.55);
-      color: var(--gold-bright);          /* яркое золото — чётко читается */
-      font-size: 11px; font-weight: 700;
-      letter-spacing: 1.2px; text-transform: uppercase;
-      padding: 5px 14px; border-radius: 20px;
-      margin-bottom: 8px;
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      justify-content: center; margin-bottom: 10px;
     }
-    .hero-sub {
-      color: rgba(255,255,255,.92);        /* почти белый — хорошо видно */
-      font-size: 13px; font-weight: 400;
-      margin-bottom: 14px;
-    }
-    .hero-location {
+    .hero-tag {
       display: inline-flex; align-items: center; gap: 5px;
-      color: rgba(255,255,255,.88);        /* почти белый */
-      font-size: 13px; font-weight: 400;
+      padding: 5px 13px; border-radius: 20px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .tag-gold {
+      background: rgba(240,192,64,.18);
+      border: 1px solid rgba(240,192,64,.5);
+      color: var(--gold-b);
+    }
+    .tag-white {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.88);
+    }
+    .hero-loc {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: rgba(255,255,255,.7); font-size: 12px; margin-top: 4px;
     }
 
-    /* ══════════════════════════════════════
-       СТАТ-СТРОКА
-    ══════════════════════════════════════ */
+    /* ══ STATS ══ */
     .stats {
       display: flex;
       background: var(--milk);
-      border-bottom: 1px solid rgba(199,169,107,.25);
+      border-bottom: 1px solid rgba(199,169,107,.2);
     }
     .stat {
       flex: 1; text-align: center;
-      padding: 14px 6px;
-      border-right: 1px solid rgba(199,169,107,.25);
+      padding: 15px 6px;
+      border-right: 1px solid rgba(199,169,107,.2);
     }
     .stat:last-child { border-right: none; }
+    .stat-icon { font-size: 16px; margin-bottom: 3px; display: block; }
     .stat-num {
       font-family: 'Playfair Display', serif;
-      font-size: 24px; font-weight: 700;
+      font-size: 25px; font-weight: 700;
       color: var(--blue); line-height: 1;
     }
     .stat-lbl {
-      font-size: 9px; color: #555;          /* было #999 — теперь видно */
+      font-size: 9px; color: #666;
       text-transform: uppercase; letter-spacing: .5px;
       margin-top: 3px; line-height: 1.3;
     }
 
-    /* ══════════════════════════════════════
-       АККОРДЕОНЫ
-    ══════════════════════════════════════ */
-    .acc {
+    /* ══ JOURNEY ══ */
+    .journey {
+      padding: 22px 20px 18px;
+      background: linear-gradient(180deg, var(--milk) 0%, var(--white) 100%);
       border-bottom: 1px solid rgba(31,58,95,.07);
     }
+    .journey-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px; font-weight: 700;
+      color: var(--blue); margin-bottom: 16px; text-align: center;
+    }
+    .journey-steps {
+      display: flex; align-items: center;
+    }
+    .journey-step { flex: 1; text-align: center; }
+    .j-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      margin: 0 auto 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .j-icon-1 { background: rgba(107,143,113,.15); }
+    .j-icon-2 { background: rgba(199,169,107,.15); }
+    .j-icon-3 { background: rgba(31,58,95,.12); }
+    .j-lbl {
+      font-size: 10px; font-weight: 700; color: var(--blue);
+      text-transform: uppercase; letter-spacing: .5px; line-height: 1.3;
+    }
+    .j-sub { font-size: 9px; color: #777; margin-top: 2px; }
+    .j-arrow {
+      flex-shrink: 0; width: 22px;
+      color: var(--gold); font-size: 16px; font-weight: 700;
+      text-align: center; padding-bottom: 22px;
+    }
+
+    /* ══ ACCORDIONS ══ */
+    .acc { border-bottom: 1px solid rgba(31,58,95,.07); }
     .acc-head {
       display: flex; align-items: center;
       justify-content: space-between;
-      padding: 16px 20px;
-      cursor: pointer;
+      padding: 16px 20px; cursor: pointer;
       transition: background .2s;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
-    .acc-head:hover { background: rgba(247,245,242,.6); }
-    .acc-head:active { background: rgba(247,245,242,.9); }
-
+    .acc-head:hover  { background: rgba(247,245,242,.7); }
+    .acc-head:active { background: rgba(247,245,242,1); }
     .acc-left { display: flex; align-items: center; gap: 12px; }
     .acc-ico {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(135deg, var(--blue), var(--blue-mid));
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(31,58,95,.2);
     }
-    .acc-ico svg { width: 17px; height: 17px; fill: var(--gold); }
+    .acc-ico svg { width: 18px; height: 18px; fill: var(--gold); }
     .acc-title { font-size: 14px; font-weight: 700; color: var(--blue); }
-
+    .acc-sub   { font-size: 10px; color: #777; margin-top: 1px; }
     .acc-chevron {
-      width: 20px; height: 20px; fill: var(--gold);
-      transition: transform .35s cubic-bezier(.4,0,.2,1);
-      flex-shrink: 0;
+      width: 22px; height: 22px; fill: var(--gold);
+      transition: transform .4s cubic-bezier(.4,0,.2,1); flex-shrink: 0;
     }
     .acc.open .acc-chevron { transform: rotate(180deg); }
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height .5s cubic-bezier(.4,0,.2,1); }
+    .acc.open .acc-body { max-height: 960px; }
+    .acc-inner { padding: 4px 20px 22px; }
 
-    .acc-body {
-      max-height: 0; overflow: hidden;
-      transition: max-height .45s cubic-bezier(.4,0,.2,1);
-    }
-    .acc.open .acc-body { max-height: 800px; }
-    .acc-inner { padding: 2px 20px 20px; }
-
-    /* Текст внутри аккордеонов */
-    .bio { font-size: 14px; line-height: 1.8; color: var(--text); }
+    /* Bio */
+    .bio { font-size: 14px; line-height: 1.85; color: var(--text); }
     .bio p { margin-bottom: 10px; }
     .bio p:last-child { margin-bottom: 0; }
-    .hl { color: var(--blue); font-weight: 700; }
+    .hl      { color: var(--blue);  font-weight: 700; }
+    .hl-gr   { color: var(--green); font-weight: 700; }
 
-    /* Пункты выдачи */
-    .pts { list-style: none; }
-    .pt {
-      display: flex; align-items: flex-start; gap: 11px;
-      padding: 10px 0;
-      border-bottom: 1px dashed rgba(199,169,107,.3);
+    /* Checklist */
+    .checklist { list-style: none; }
+    .ci {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(107,143,113,.25);
+      font-size: 13.5px; line-height: 1.5; color: var(--text);
     }
-    .pt:last-child { border-bottom: none; }
-    .pt-n {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), #d4a85a);
-      color: var(--blue); font-size: 11px; font-weight: 900;
+    .ci:last-child { border-bottom: none; }
+    .ci-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), #4a7050);
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0; margin-top: 1px;
     }
-    .pt-addr { font-size: 13px; line-height: 1.55; color: var(--text); }
-    .pt-dist { font-size: 10px; color: var(--green); font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
+    .ci-dot svg { width: 12px; height: 12px; fill: white; }
 
+    /* Pickup points */
+    .pts { list-style: none; }
+    .pt {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 11px 0; border-bottom: 1px dashed rgba(199,169,107,.3);
+    }
+    .pt:last-child { border-bottom: none; }
+    .pt-n {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #c49550);
+      color: var(--blue); font-size: 11px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+      box-shadow: 0 2px 6px rgba(199,169,107,.4);
+    }
+    .pt-addr { font-size: 13px; line-height: 1.55; color: var(--text); }
+    .pt-dist {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 9px; color: var(--green); font-weight: 700;
+      text-transform: uppercase; letter-spacing: .4px; margin-top: 3px;
+    }
     .collab {
-      margin-top: 12px;
-      padding: 10px 14px;
+      margin-top: 14px; padding: 12px 15px;
       background: rgba(107,143,113,.1);
       border-left: 3px solid var(--green);
-      border-radius: 0 8px 8px 0;
-      font-size: 12px; color: var(--text); line-height: 1.55;
+      border-radius: 0 10px 10px 0;
+      font-size: 12.5px; color: var(--text); line-height: 1.6;
     }
 
-    /* ══════════════════════════════════════
-       CTA FABERLIC
-    ══════════════════════════════════════ */
-    .cta-wrap {
-      padding: 20px;
-      border-bottom: 1px solid rgba(31,58,95,.07);
-    }
+    /* ══ CTA ══ */
+    .cta-wrap { padding: 22px 20px; border-bottom: 1px solid rgba(31,58,95,.07); }
     .cta-btn {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 15px 20px;
-      background: linear-gradient(135deg, var(--gold) 0%, #d4a85a 100%);
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; padding: 16px 20px;
+      background: linear-gradient(135deg, #d4b86a 0%, var(--gold) 50%, #c49550 100%);
       color: var(--blue);
-      border: none; border-radius: var(--radius-sm);
+      border: none; border-radius: var(--r-sm);
       font-family: 'Lato', sans-serif;
       font-size: 14px; font-weight: 900;
-      letter-spacing: .4px; text-transform: uppercase;
-      cursor: pointer;
-      transition: all .3s;
-      box-shadow: 0 4px 20px rgba(199,169,107,.45);
+      letter-spacing: .5px; text-transform: uppercase;
+      cursor: pointer; transition: var(--tr);
+      box-shadow: 0 4px 22px rgba(199,169,107,.5);
       -webkit-tap-highlight-color: transparent;
+      position: relative; overflow: hidden;
     }
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(199,169,107,.55);
+    .cta-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.22), transparent);
+      opacity: 0; transition: opacity .3s;
     }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(199,169,107,.6); }
+    .cta-btn:hover::after { opacity: 1; }
     .cta-btn:active { transform: translateY(0); }
-    .cta-hint {
-      text-align: center; font-size: 11px;
-      color: #666; margin-top: 7px;        /* было #aaa */
-    }
+    .cta-hint { text-align: center; font-size: 11px; color: #777; margin-top: 8px; }
 
-    /* ══════════════════════════════════════
-       ЦИТАТА
-    ══════════════════════════════════════ */
+    /* ══ QUOTE ══ */
     .quote {
-      background: linear-gradient(160deg, var(--blue) 0%, var(--blue-mid) 100%);
-      padding: 28px 28px 24px;
-      text-align: center;
-      position: relative;
+      background: linear-gradient(165deg, #162d4a 0%, var(--blue) 100%);
+      padding: 32px 30px 28px; text-align: center; position: relative; overflow: hidden;
+    }
+    .quote::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg, transparent, transparent 40px,
+        rgba(255,255,255,.012) 40px, rgba(255,255,255,.012) 41px
+      );
     }
     .q-mark {
       display: block;
       font-family: 'Playfair Display', serif;
-      font-size: 72px; line-height: .5;
-      color: var(--gold-bright);            /* яркое золото без opacity */
-      margin-bottom: 14px;
+      font-size: 80px; line-height: .45;
+      color: var(--gold-b); margin-bottom: 16px; opacity: .9;
     }
     .q-text {
       font-family: 'Playfair Display', serif;
-      font-size: 19px; font-style: italic;
-      font-weight: 600; color: var(--white);
-      line-height: 1.55;
+      font-size: 20px; font-style: italic; font-weight: 600;
+      color: var(--white); line-height: 1.6; position: relative;
     }
     .q-auth {
-      margin-top: 12px;
-      font-size: 12px; color: var(--gold-bright); /* яркое золото */
-      font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      margin-top: 14px;
+      font-size: 11px; color: var(--gold-b);
+      font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
     }
 
-    /* ══════════════════════════════════════
-       КОНТАКТЫ
-    ══════════════════════════════════════ */
-    .contacts {
-      padding: 24px 20px;
-    }
+    /* ══ CONTACTS ══ */
+    .contacts { padding: 26px 20px 20px; }
     .sec-title {
       font-family: 'Playfair Display', serif;
-      font-size: 20px; font-weight: 700;
-      color: var(--blue); text-align: center;
-      margin-bottom: 16px;
+      font-size: 21px; font-weight: 700;
+      color: var(--blue); text-align: center; margin-bottom: 18px;
     }
-
-    /* Кнопка телефона */
     .phone-btn {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      width: 100%; padding: 15px 20px;
-      background: var(--blue);
+      display: flex; align-items: center; justify-content: center; gap: 11px;
+      width: 100%; padding: 16px 20px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-mid));
       color: var(--white); text-decoration: none;
-      border-radius: var(--radius-sm);
-      font-size: 17px; font-weight: 900; letter-spacing: .5px;
-      transition: all .3s;
-      box-shadow: 0 4px 16px rgba(31,58,95,.3);
-      margin-bottom: 14px;
+      border-radius: var(--r-sm);
+      font-size: 18px; font-weight: 900; letter-spacing: .5px;
+      transition: var(--tr);
+      box-shadow: 0 4px 18px rgba(31,58,95,.3);
+      margin-bottom: 16px;
       -webkit-tap-highlight-color: transparent;
     }
-    .phone-btn:hover {
-      background: var(--blue-mid);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(31,58,95,.4);
-    }
+    .phone-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(31,58,95,.4); }
     .phone-btn:active { transform: translateY(0); }
+    .phone-lbl { font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; opacity: .7; }
 
     .socials-lbl {
-      font-size: 10px; color: #666;         /* было #bbb */
+      font-size: 10px; color: #777;
       text-transform: uppercase; letter-spacing: 1px;
-      text-align: center; margin-bottom: 10px;
+      text-align: center; margin-bottom: 12px;
     }
-
-    /* Сетка соцсетей */
-    .socials {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
+    .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .soc {
-      display: flex; align-items: center; gap: 9px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 15px; border-radius: var(--r-sm);
       text-decoration: none;
-      font-size: 13px; font-weight: 700;
-      color: var(--white);
-      transition: all .3s;
+      font-size: 13px; font-weight: 700; color: var(--white);
+      transition: var(--tr);
       -webkit-tap-highlight-color: transparent;
+      position: relative; overflow: hidden;
     }
-    .soc:hover { transform: translateY(-3px); }
-    .soc:active { transform: translateY(0); opacity: .9; }
-    .soc svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .soc::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.16), transparent);
+    }
+    .soc:hover  { transform: translateY(-3px) scale(1.02); }
+    .soc:active { transform: scale(.98); opacity: .9; }
+    .soc svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .soc-nm  { flex: 1; }
+    .soc-arr { opacity: .65; font-size: 11px; }
 
-    .soc-vk        { background: #0077FF; box-shadow: 0 3px 12px rgba(0,119,255,.35); }
-    .soc-vk:hover  { background: #005ed6; box-shadow: 0 6px 20px rgba(0,119,255,.45); }
+    .soc-vk  { background: #0077FF; box-shadow: 0 3px 14px rgba(0,119,255,.4); }
+    .soc-vk:hover  { background: #005ed6; box-shadow: 0 7px 22px rgba(0,119,255,.5); }
+    .soc-max { background: linear-gradient(135deg, #45B3F0 0%, #9B4FF0 100%); box-shadow: 0 3px 14px rgba(100,80,220,.35); }
+    .soc-max:hover { box-shadow: 0 7px 22px rgba(100,80,220,.5); }
+    .soc-wa  { background: #25D366; box-shadow: 0 3px 14px rgba(37,211,102,.4); }
+    .soc-wa:hover  { background: #1aaf54; box-shadow: 0 7px 22px rgba(37,211,102,.5); }
+    .soc-tg  { background: #26A5E4; box-shadow: 0 3px 14px rgba(38,165,228,.4); }
+    .soc-tg:hover  { background: #1a8dc5; box-shadow: 0 7px 22px rgba(38,165,228,.5); }
 
-    .soc-max        { background: linear-gradient(135deg, #45B3F0 0%, #9B4FF0 100%); box-shadow: 0 3px 12px rgba(100,80,220,.35); }
-    .soc-max:hover  { background: linear-gradient(135deg, #35a3e0 0%, #8a3fe0 100%); box-shadow: 0 6px 20px rgba(100,80,220,.5); }
+    /* vCard */
+    .vcard-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 20px; margin-top: 14px;
+      background: transparent;
+      border: 1.5px solid rgba(31,58,95,.2);
+      border-radius: var(--r-sm);
+      color: var(--blue); text-decoration: none;
+      font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: var(--tr);
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Lato', sans-serif;
+    }
+    .vcard-btn:hover { background: rgba(31,58,95,.05); border-color: var(--blue); transform: translateY(-1px); }
+    .vcard-btn svg { width: 18px; height: 18px; fill: var(--blue); }
 
-    .soc-wa        { background: #25D366; box-shadow: 0 3px 12px rgba(37,211,102,.35); }
-    .soc-wa:hover  { background: #1aaf54; box-shadow: 0 6px 20px rgba(37,211,102,.45); }
-
-    .soc-tg        { background: #26A5E4; box-shadow: 0 3px 12px rgba(38,165,228,.35); }
-    .soc-tg:hover  { background: #1a8dc5; box-shadow: 0 6px 20px rgba(38,165,228,.45); }
-
-    /* ══════════════════════════════════════
-       ФУТЕР
-    ══════════════════════════════════════ */
+    /* ══ FOOTER ══ */
     .footer {
-      padding: 14px 20px;
+      padding: 16px 20px;
       background: var(--milk);
-      border-top: 1px solid rgba(199,169,107,.25);
+      border-top: 1px solid rgba(199,169,107,.2);
       text-align: center;
     }
+    .footer-row {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 4px;
+    }
+    .footer-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
     .footer-brand {
       font-family: 'Playfair Display', serif;
-      font-size: 13px; font-weight: 600; color: var(--blue);
+      font-size: 14px; font-weight: 600; color: var(--blue);
     }
-    .footer-tag { font-size: 10px; color: #777; margin-top: 2px; } /* было #bbb */
+    .footer-sub { font-size: 10px; color: #888; }
 
-    /* ══════════════════════════════════════
-       МОДАЛЬНЫЙ ЛИСТ (Bottom Sheet)
-    ══════════════════════════════════════ */
+    /* ══ MODAL / BOTTOM SHEET ══ */
     .overlay {
-      display: none; position: fixed;
-      inset: 0; background: rgba(0,0,0,.55);
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.58);
       z-index: 900; align-items: flex-end; justify-content: center;
+      backdrop-filter: blur(2px);
     }
     .overlay.show { display: flex; }
-
     .sheet {
       background: var(--white);
-      border-radius: 24px 24px 0 0;
-      padding: 0 24px 32px;
-      width: 100%; max-width: 460px;
-      animation: sheetUp .38s cubic-bezier(.4,0,.2,1) both;
+      border-radius: 28px 28px 0 0;
+      padding: 0 24px 36px;
+      width: 100%; max-width: 480px;
+      animation: sheetUp .4s cubic-bezier(.34,1.1,.64,1) both;
     }
     @keyframes sheetUp {
-      from { transform: translateY(100%); }
-      to   { transform: translateY(0); }
+      from { transform: translateY(100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
     }
     .sheet-handle {
-      width: 40px; height: 4px;
-      background: #ddd; border-radius: 2px;
-      margin: 16px auto 24px;
+      width: 44px; height: 4px; background: #e0e0e0;
+      border-radius: 2px; margin: 18px auto 26px;
     }
     .sheet-title {
       font-family: 'Playfair Display', serif;
-      font-size: 22px; font-weight: 700; color: var(--blue);
-      margin-bottom: 10px;
+      font-size: 23px; font-weight: 700; color: var(--blue); margin-bottom: 12px;
     }
-    .sheet-body { font-size: 14px; line-height: 1.75; color: var(--text); margin-bottom: 20px; }
-    .sheet-body ul { margin-left: 18px; }
-    .sheet-body li { margin-bottom: 5px; }
-    .sheet-body li::marker { color: var(--gold); }
+    .sheet-body { font-size: 14px; line-height: 1.8; color: var(--text); margin-bottom: 20px; }
+    .sheet-body p { margin-bottom: 12px; }
+    .sheet-list { list-style: none; }
+    .sheet-list li {
+      display: flex; align-items: flex-start; gap: 9px;
+      margin-bottom: 7px; font-size: 14px;
+    }
+    .sheet-list li::before { content: '✦'; color: var(--gold); flex-shrink: 0; font-size: 11px; margin-top: 3px; }
     .sheet-go {
-      display: block;
-      padding: 15px; text-align: center;
-      background: linear-gradient(135deg, var(--gold), #d4a85a);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 16px; text-align: center;
+      background: linear-gradient(135deg, var(--gold), #c49550);
       color: var(--blue); text-decoration: none;
-      border-radius: var(--radius-sm);
-      font-weight: 900; font-size: 14px; letter-spacing: .4px;
-      margin-bottom: 10px;
-      transition: all .3s;
+      border-radius: var(--r-sm);
+      font-weight: 900; font-size: 14px; letter-spacing: .5px;
+      margin-bottom: 12px; transition: var(--tr);
     }
-    .sheet-go:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(199,169,107,.5); }
-    .sheet-cancel {
-      display: block; text-align: center;
-      padding: 10px; color: #888; font-size: 13px; /* было #bbb */
-      cursor: pointer;
-    }
+    .sheet-go:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(199,169,107,.55); }
+    .sheet-cancel { display: block; text-align: center; padding: 10px; color: #999; font-size: 13px; cursor: pointer; }
 
-    /* ══════════════════════════════════════
-       АДАПТИВ (десктоп)
-    ══════════════════════════════════════ */
-    @media (min-width: 520px) {
-      body { padding: 40px 20px 64px; align-items: center; min-height: 100vh; }
-      .card { box-shadow: 0 24px 80px rgba(31,58,95,.2); }
-      .hero { padding: 44px 32px 32px; }
-      .acc-head { padding: 17px 24px; }
-      .acc-inner { padding: 2px 24px 22px; }
-      .cta-wrap { padding: 22px 24px; }
-      .contacts { padding: 24px; }
-      .photo-ring { width: 148px; height: 148px; }
+    /* ══ DESKTOP ══ */
+    @media (min-width: 540px) {
+      body { padding: 40px 24px 72px; align-items: center; min-height: 100vh; }
+      .card { box-shadow: 0 28px 90px rgba(31,58,95,.22), 0 4px 16px rgba(0,0,0,.06); }
+      .hero { padding: 52px 36px 36px; }
+      .photo-ring { width: 160px; height: 160px; }
+      .hero-name { font-size: 32px; }
+      .acc-head  { padding: 17px 26px; }
+      .acc-inner { padding: 4px 26px 24px; }
+      .cta-wrap  { padding: 24px 26px; }
+      .contacts  { padding: 28px 26px 22px; }
+      .journey   { padding: 24px 26px 20px; }
     }
   </style>
 </head>
 <body>
 
-<!-- ═══════════════ КАРТОЧКА ═══════════════ -->
+<div class="progress" id="progressBar"></div>
+
 <div class="card">
 
-  <!-- HERO -->
+  <!-- ══ HERO ══ -->
   <div class="hero">
-    <div class="hero-decor hero-decor-1"></div>
-    <div class="hero-decor hero-decor-2"></div>
+    <div class="hero-lines"></div>
 
     <div class="photo-wrap">
+      <div class="photo-glow"></div>
       <div class="photo-ring">
         <img src="фото1.jpg" alt="Оксана Крагулец">
       </div>
-      <span class="photo-status">Старший Вице-директор</span>
+      <span class="photo-badge">Старший Вице-Директор</span>
     </div>
 
     <h1 class="hero-name">Оксана Крагулец</h1>
-    <div class="hero-role">
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
-      Faberlic · Предприниматель
+
+    <div class="hero-tags">
+      <span class="hero-tag tag-gold">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        Faberlic · Предприниматель
+      </span>
+      <span class="hero-tag tag-white">Наставник</span>
     </div>
-    <div class="hero-sub">Держатель пунктов выдачи · г. Новороссийск</div>
-    <div class="hero-location">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.92)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      Краснодарский край
+
+    <div class="hero-loc">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      г. Новороссийск · Краснодарский край
     </div>
   </div>
 
-  <!-- СТАТЫ -->
+  <!-- ══ STATS ══ -->
   <div class="stats">
     <div class="stat">
-      <div class="stat-num">15+</div>
+      <span class="stat-icon">⭐</span>
+      <div class="stat-num" data-target="15">0</div>
       <div class="stat-lbl">лет<br>опыта</div>
     </div>
     <div class="stat">
-      <div class="stat-num">3</div>
+      <span class="stat-icon">📦</span>
+      <div class="stat-num" data-target="3">0</div>
       <div class="stat-lbl">пункта<br>выдачи</div>
     </div>
     <div class="stat">
+      <span class="stat-icon">🚀</span>
       <div class="stat-num">0</div>
       <div class="stat-lbl">опыта<br>не нужно</div>
     </div>
   </div>
 
-  <!-- ─── ОБО МНЕ ─── -->
+  <!-- ══ JOURNEY ══ -->
+  <div class="journey">
+    <div class="journey-title">Мой путь</div>
+    <div class="journey-steps">
+      <div class="journey-step">
+        <div class="j-icon j-icon-1">📚</div>
+        <div class="j-lbl">Учитель</div>
+        <div class="j-sub">школа</div>
+      </div>
+      <div class="j-arrow">→</div>
+      <div class="journey-step">
+        <div class="j-icon j-icon-2">💼</div>
+        <div class="j-lbl">ИП</div>
+        <div class="j-sub">первый бизнес</div>
+      </div>
+      <div class="j-arrow">→</div>
+      <div class="journey-step">
+        <div class="j-icon j-icon-3">🏆</div>
+        <div class="j-lbl">Вице-директор</div>
+        <div class="j-sub">15+ лет</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ОБО МНЕ ══ -->
   <div class="acc" id="acc1">
     <div class="acc-head" onclick="toggle('acc1')">
       <div class="acc-left">
         <div class="acc-ico">
           <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
         </div>
-        <span class="acc-title">Обо мне</span>
+        <div>
+          <div class="acc-title">Обо мне</div>
+          <div class="acc-sub">история, опыт, ценности</div>
+        </div>
       </div>
       <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
     </div>
@@ -534,22 +612,67 @@
       <div class="acc-inner">
         <div class="bio">
           <p>Прошла путь из <span class="hl">учителя школы</span> в создание собственного бизнеса по готовой системе.</p>
-          <p>Помогаю начать с нуля бизнес и создать дополнительный источник дохода — <span class="hl">даже без опыта</span>.</p>
-          <p>Я знаю, как перейти из найма в ИП и дальше.</p>
-          <p><span class="hl">Более 15 лет</span> в сетевом бизнесе. Фокус на развитии бизнес-команды и масштабировании.</p>
+          <p>Помогаю начать с нуля и создать дополнительный источник дохода — <span class="hl">даже без опыта</span>.</p>
+          <p>Знаю, как перейти из найма в ИП и дальше. <span class="hl-gr">Без давления. Без хаоса.</span></p>
+          <p><span class="hl">Более 15 лет</span> в сетевом бизнесе. Статус — Старший Вице-директор. Фокус на развитии бизнес-команды и масштабировании.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ─── ПУНКТЫ ВЫДАЧИ ─── -->
+  <!-- ══ ЧТО ПРЕДЛАГАЮ ══ -->
+  <div class="acc" id="acc4">
+    <div class="acc-head" onclick="toggle('acc4')">
+      <div class="acc-left">
+        <div class="acc-ico">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <div class="acc-title">Что я предлагаю</div>
+          <div class="acc-sub">старт без опыта и вложений</div>
+        </div>
+      </div>
+      <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+    </div>
+    <div class="acc-body">
+      <div class="acc-inner">
+        <ul class="checklist">
+          <li class="ci">
+            <div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <span>Старт <strong>без опыта и вложений</strong> — всё уже готово</span>
+          </li>
+          <li class="ci">
+            <div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <span><strong>Готовая система</strong> обучения и поддержки</span>
+          </li>
+          <li class="ci">
+            <div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <span>Личное <strong>наставничество</strong> на каждом этапе</span>
+          </li>
+          <li class="ci">
+            <div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <span>Работа <strong>из любой точки</strong> — из дома, из города</span>
+          </li>
+          <li class="ci">
+            <div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <span>Развитие бизнес-команды и <strong>масштабирование</strong></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ПУНКТЫ ВЫДАЧИ ══ -->
   <div class="acc" id="acc2">
     <div class="acc-head" onclick="toggle('acc2')">
       <div class="acc-left">
         <div class="acc-ico">
           <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
         </div>
-        <span class="acc-title">Пункты выдачи заказов</span>
+        <div>
+          <div class="acc-title">Пункты выдачи заказов</div>
+          <div class="acc-sub">3 адреса в Новороссийске</div>
+        </div>
       </div>
       <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
     </div>
@@ -558,41 +681,51 @@
         <ul class="pts">
           <li class="pt">
             <div class="pt-n">1</div>
-            <div class="pt-addr">
-              Новороссийск, пр. Дзержинского 211/3<br>
-              <span class="pt-dist">Южный район</span>
+            <div>
+              <div class="pt-addr">Новороссийск, пр. Дзержинского 211/3</div>
+              <div class="pt-dist">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                Южный район
+              </div>
             </div>
           </li>
           <li class="pt">
             <div class="pt-n">2</div>
-            <div class="pt-addr">
-              Новороссийск, ул. Котовского 13А<br>
-              <span class="pt-dist">Восточный район</span>
+            <div>
+              <div class="pt-addr">Новороссийск, ул. Котовского 13А</div>
+              <div class="pt-dist">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                Восточный район
+              </div>
             </div>
           </li>
           <li class="pt">
             <div class="pt-n">3</div>
-            <div class="pt-addr">
-              Ст. Раевская, ул. Котова 49А<br>
-              <span class="pt-dist">Раевская</span>
+            <div>
+              <div class="pt-addr">Ст. Раевская, ул. Котова 49А</div>
+              <div class="pt-dist">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                Раевская
+              </div>
             </div>
           </li>
         </ul>
-        <div class="collab">
-          ✦&nbsp; Готова развивать в сотрудничестве новые ПВ по городу и краю
-        </div>
+        <div class="collab">✦ Готова развивать в сотрудничестве новые ПВ по городу и краю</div>
       </div>
     </div>
   </div>
 
-  <!-- ─── МОИ ПРИНЦИПЫ ─── -->
+  <!-- ══ МОИ ПРИНЦИПЫ ══ -->
   <div class="acc" id="acc3">
     <div class="acc-head" onclick="toggle('acc3')">
       <div class="acc-left">
         <div class="acc-ico">
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         </div>
-        <span class="acc-title">Мои принципы</span>
+        <div>
+          <div class="acc-title">Мои принципы</div>
+          <div class="acc-sub">честно, без давления</div>
+        </div>
       </div>
       <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
     </div>
@@ -600,156 +733,205 @@
       <div class="acc-inner">
         <div class="bio">
           <p>Верю, что <span class="hl">каждый человек может прийти к свободе</span> — шаг за шагом.</p>
-          <p>Работаю без давления, без громких обещаний.</p>
+          <p>Работаю <span class="hl-gr">без давления, без громких обещаний</span>.</p>
           <p>Только <span class="hl">готовая система</span>, честный разговор и поддержка на каждом этапе.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ─── CTA FABERLIC ─── -->
+  <!-- ══ CTA ══ -->
   <div class="cta-wrap">
     <button class="cta-btn" onclick="openSheet()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       Зарегистрироваться в Faberlic
     </button>
-    <div class="cta-hint">Начните бизнес по готовой системе — без опыта</div>
+    <div class="cta-hint">Начните бизнес по готовой системе — без опыта и вложений</div>
   </div>
 
-  <!-- ─── ЦИТАТА ─── -->
+  <!-- ══ ЦИТАТА ══ -->
   <div class="quote">
     <span class="q-mark">"</span>
     <div class="q-text">Начать можно с нуля.<br>Главное — принять решение.</div>
     <div class="q-auth">— Оксана Крагулец</div>
   </div>
 
-  <!-- ─── КОНТАКТЫ ─── -->
+  <!-- ══ КОНТАКТЫ ══ -->
   <div class="contacts">
     <h2 class="sec-title">Связаться со мной</h2>
 
     <a href="tel:+79184932720" class="phone-btn">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-      +7 (918) 493-27-20
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      <div>
+        <div class="phone-lbl">Позвонить</div>
+        +7 (918) 493-27-20
+      </div>
     </a>
 
-    <div class="socials-lbl">Написать мне</div>
+    <div class="socials-lbl">Написать в мессенджер или соцсеть</div>
 
     <div class="socials">
 
       <!-- ВКонтакте -->
       <a href="https://vk.ru/oksanakragulets" target="_blank" rel="noopener" class="soc soc-vk">
-        <svg viewBox="0 0 24 24" fill="white">
-          <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14C20.67 22 22 20.67 22 15.07V8.93C22 3.33 20.67 2 15.07 2zm3.08 13.56h-1.65c-.62 0-.81-.5-1.93-1.62-1-.95-1.43-1.07-1.67-1.07-.34 0-.44.1-.44.57v1.47c0 .41-.13.65-1.22.65-1.79 0-3.78-1.08-5.18-3.11-2.1-2.96-2.67-5.18-2.67-5.64 0-.24.1-.47.57-.47h1.65c.43 0 .59.2.76.65.83 2.4 2.22 4.5 2.8 4.5.21 0 .31-.1.31-.64V9.29c-.07-1.16-.68-1.25-.68-1.66 0-.2.16-.4.42-.4h2.6c.36 0 .49.19.49.62v3.32c0 .36.16.49.26.49.21 0 .39-.13.78-.52 1.2-1.35 2.06-3.43 2.06-3.43.11-.24.31-.47.74-.47h1.65c.5 0 .61.26.5.62-.21.97-2.27 3.89-2.27 3.89-.18.29-.24.42 0 .74.17.24.74.74 1.12 1.19.69.79 1.22 1.45 1.36 1.9.15.45-.08.68-.55.68z"/>
-        </svg>
-        ВКонтакте
+        <svg viewBox="0 0 24 24" fill="white"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14C20.67 22 22 20.67 22 15.07V8.93C22 3.33 20.67 2 15.07 2zm3.08 13.56h-1.65c-.62 0-.81-.5-1.93-1.62-1-.95-1.43-1.07-1.67-1.07-.34 0-.44.1-.44.57v1.47c0 .41-.13.65-1.22.65-1.79 0-3.78-1.08-5.18-3.11-2.1-2.96-2.67-5.18-2.67-5.64 0-.24.1-.47.57-.47h1.65c.43 0 .59.2.76.65.83 2.4 2.22 4.5 2.8 4.5.21 0 .31-.1.31-.64V9.29c-.07-1.16-.68-1.25-.68-1.66 0-.2.16-.4.42-.4h2.6c.36 0 .49.19.49.62v3.32c0 .36.16.49.26.49.21 0 .39-.13.78-.52 1.2-1.35 2.06-3.43 2.06-3.43.11-.24.31-.47.74-.47h1.65c.5 0 .61.26.5.62-.21.97-2.27 3.89-2.27 3.89-.18.29-.24.42 0 .74.17.24.74.74 1.12 1.19.69.79 1.22 1.45 1.36 1.9.15.45-.08.68-.55.68z"/></svg>
+        <span class="soc-nm">ВКонтакте</span>
+        <span class="soc-arr">↗</span>
       </a>
 
       <!-- MAX -->
       <a href="https://max.ru/u/f9LHodD0cOLTnxkZNqpoIClV43em1IMU7odyg7lIwL1CoxquMa2f17f_umM" target="_blank" rel="noopener" class="soc soc-max">
-        <!-- Официальный логотип MAX: речевой пузырь-кольцо на сине-фиолетовом градиенте -->
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:22px;flex-shrink:0">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px;flex-shrink:0">
           <defs>
-            <linearGradient id="maxBg" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#45B3F0"/>
-              <stop offset="1" stop-color="#9B4FF0"/>
-            </linearGradient>
-            <linearGradient id="maxIn" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#45B3F0"/>
-              <stop offset="1" stop-color="#9B4FF0"/>
+            <linearGradient id="maxG" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#45B3F0"/><stop offset="1" stop-color="#9B4FF0"/>
             </linearGradient>
           </defs>
-          <!-- Фон — скруглённый квадрат с градиентом -->
-          <rect width="100" height="100" rx="22" fill="url(#maxBg)"/>
-          <!-- Белый внешний круг пузыря -->
+          <rect width="100" height="100" rx="22" fill="url(#maxG)"/>
           <circle cx="54" cy="44" r="30" fill="white"/>
-          <!-- Хвостик пузыря (левый нижний угол) -->
           <path d="M 31 66 Q 16 82 37 76 L 42 62 Z" fill="white"/>
-          <!-- Внутренний круг — показывает градиент (создаёт эффект кольца) -->
-          <circle cx="54" cy="44" r="18" fill="url(#maxIn)"/>
+          <circle cx="54" cy="44" r="18" fill="url(#maxG)"/>
         </svg>
-        MAX
+        <span class="soc-nm">MAX</span>
+        <span class="soc-arr">↗</span>
       </a>
 
       <!-- WhatsApp -->
       <a href="https://wa.me/79184932720" target="_blank" rel="noopener" class="soc soc-wa">
-        <svg viewBox="0 0 24 24" fill="white">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        WhatsApp
+        <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="soc-nm">WhatsApp</span>
+        <span class="soc-arr">↗</span>
       </a>
 
       <!-- Telegram -->
       <a href="https://t.me/+79184932720" target="_blank" rel="noopener" class="soc soc-tg">
-        <svg viewBox="0 0 24 24" fill="white">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-        </svg>
-        Telegram
+        <svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span class="soc-nm">Telegram</span>
+        <span class="soc-arr">↗</span>
       </a>
 
     </div>
+
+    <button class="vcard-btn" onclick="downloadVCard()">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25S13.24 11.25 12 11.25 9.75 10.24 9.75 9 10.76 6.75 12 6.75zM17 17H7v-.75c0-1.66 3.34-2.5 5-2.5s5 .84 5 2.5V17z"/></svg>
+      Сохранить контакт в телефон
+    </button>
   </div>
 
-  <!-- ФУТЕР -->
+  <!-- ══ FOOTER ══ -->
   <div class="footer">
-    <div class="footer-brand">Оксана Крагулец · Faberlic</div>
-    <div class="footer-tag">г. Новороссийск · Предприниматель · Наставник</div>
+    <div class="footer-row">
+      <div class="footer-dot"></div>
+      <div class="footer-brand">Оксана Крагулец · Faberlic</div>
+      <div class="footer-dot"></div>
+    </div>
+    <div class="footer-sub">г. Новороссийск · Предприниматель · Наставник · Старший Вице-Директор</div>
   </div>
 
 </div><!-- /card -->
 
 
-<!-- ═══════════════ МОДАЛЬНЫЙ ЛИСТ ═══════════════ -->
+<!-- ══ BOTTOM SHEET ══ -->
 <div class="overlay" id="overlay" onclick="handleOverlay(event)">
   <div class="sheet" id="sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Зарегистрироваться в Faberlic</div>
     <div class="sheet-body">
-      <p style="margin-bottom:12px;">Начните бизнес по готовой системе вместе с Оксаной. Более <strong>15 лет опыта</strong>, 3 пункта выдачи и поддержка на каждом шаге:</p>
-      <ul>
+      <p>Начните бизнес по готовой системе вместе с Оксаной. <strong>Более 15 лет опыта</strong>, 3 пункта выдачи и личное наставничество на каждом шаге:</p>
+      <ul class="sheet-list">
         <li>Старт без опыта и вложений</li>
         <li>Готовая система обучения</li>
-        <li>Личное наставничество</li>
+        <li>Личное наставничество Оксаны</li>
         <li>Работа из любой точки</li>
+        <li>Реальный дополнительный доход</li>
       </ul>
     </div>
     <a href="https://faberlic.com/register?sponsornumber=880107413&lang=ru&r=1000034210371"
        target="_blank" rel="noopener" class="sheet-go">
-      Перейти к регистрации →
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6v2H5v11h11v-5h2v7H3V6h7zm11-3v7h-2V6.41l-7.29 7.3-1.41-1.42L17.59 5H13V3h8z"/></svg>
+      Перейти к регистрации
     </a>
-    <span class="sheet-cancel" onclick="closeSheet()">Закрыть</span>
+    <span class="sheet-cancel" onclick="closeSheet()">Не сейчас</span>
   </div>
 </div>
 
 
 <script>
-  /* Аккордеоны */
+  /* Progress bar on scroll */
+  window.addEventListener('scroll', () => {
+    const pct = (document.documentElement.scrollTop /
+      (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progressBar').style.width = Math.min(pct, 100) + '%';
+  }, { passive: true });
+
+  /* Accordions */
   function toggle(id) {
-    const el = document.getElementById(id);
-    el.classList.toggle('open');
+    document.getElementById(id).classList.toggle('open');
   }
+
+  /* Animated counters (fires once when stats scroll into view) */
+  const statsEl = document.querySelector('.stats');
+  let counted = false;
+  const obs = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !counted) {
+      counted = true;
+      document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        let n = 0;
+        const step = Math.ceil(target / 18);
+        const t = setInterval(() => {
+          n = Math.min(n + step, target);
+          el.textContent = n === target ? target + '+' : n;
+          if (n >= target) clearInterval(t);
+        }, 55);
+      });
+    }
+  }, { threshold: .5 });
+  if (statsEl) obs.observe(statsEl);
 
   /* Bottom Sheet */
   function openSheet() {
-    const o = document.getElementById('overlay');
-    o.classList.add('show');
+    document.getElementById('overlay').classList.add('show');
     document.body.style.overflow = 'hidden';
   }
   function closeSheet() {
-    const o = document.getElementById('overlay');
-    o.classList.remove('show');
+    document.getElementById('overlay').classList.remove('show');
     document.body.style.overflow = '';
   }
   function handleOverlay(e) {
     if (e.target === document.getElementById('overlay')) closeSheet();
   }
 
-  /* Swipe down to close sheet */
+  /* Swipe-down to close sheet */
   let startY = 0;
   const sheet = document.getElementById('sheet');
   sheet.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
   sheet.addEventListener('touchend', e => {
     if (e.changedTouches[0].clientY - startY > 60) closeSheet();
   }, { passive: true });
+
+  /* vCard download */
+  function downloadVCard() {
+    const vc = [
+      'BEGIN:VCARD', 'VERSION:3.0',
+      'FN:Оксана Крагулец',
+      'N:Крагулец;Оксана;;;',
+      'ORG:Faberlic',
+      'TITLE:Старший Вице-директор',
+      'TEL;TYPE=CELL:+79184932720',
+      'URL;TYPE=VK:https://vk.ru/oksanakragulets',
+      'URL;TYPE=WA:https://wa.me/79184932720',
+      'URL;TYPE=TG:https://t.me/+79184932720',
+      'ADR;TYPE=WORK:;;пр. Дзержинского 211/3;Новороссийск;;352900;Россия',
+      'NOTE:Предприниматель. Старший Вице-директор Faberlic. Держатель 3 пунктов выдачи. Наставник — помогаю начать бизнес без опыта.',
+      'END:VCARD'
+    ].join('\r\n');
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(new Blob([vc], { type: 'text/vcard' })),
+      download: 'Оксана_Крагулец.vcf'
+    });
+    a.click();
+  }
 </script>
 
 </body>
